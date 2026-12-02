@@ -26,32 +26,45 @@ const RAW_INDICES = [
   { name: "FTSE SET Shariah Index", value: "1,124.55", change: 1.12, tag: "Thai SET" },
 ];
 
-// ตะกร้าหุ้นคลีนจาก BDS พร้อมค่าเริ่มต้น purificationRate (% สัดส่วนรายได้ดอกเบี้ยแฝงโดยประมาณตามหลัก AAOIFI)
+// ตะกร้าหุ้นคลีนจาก BDS ครบทั้ง 36 บริษัท (ตรงกับโปรเจกต์ 2 Trend Following PRO 100%) พร้อมค่า purificationRate ตามหลัก AAOIFI
 const RAW_STOCKS = [
-  // 🇺🇸 หุ้นสหรัฐอเมริกา & เมกะเทรนด์โลก (US Market - ตัด AAPL, MSFT, GOOGL, CSCO, CAT ออกแล้ว)
+  // 🇺🇸 หุ้นสหรัฐอเมริกา เมกะเทรนด์โลก และ ETF ฮาลาล (US Market - 25 ตัว)
   { ticker: "HLAL", companyName: "Wahed FTSE USA Shariah ETF", sector: "ETF", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.5 },
-  { ticker: "PCOR", companyName: "Procore Technologies", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.2 },
-  { ticker: "SPUS", companyName: "SP Funds S&P 500 Shariah", sector: "ETF", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.4 },
+  { ticker: "SPUS", companyName: "SP Funds S&P 500 Shariah ETF", sector: "ETF", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.4 },
+  { ticker: "SPSK", companyName: "SP Funds Dow Jones Global Sukuk ETF", sector: "ETF", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.0 },
+  { ticker: "UMMA", companyName: "Wahed Dow Jones Islamic World ETF", sector: "ETF", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.6 },
   { ticker: "TSM", companyName: "Taiwan Semiconductor (TSMC)", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.8 },
-  { ticker: "ASML", companyName: "ASML Holding N.V.", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.6 },
+  { ticker: "ASML", companyName: "ASML Holding N.V.", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.1 },
   { ticker: "ANET", companyName: "Arista Networks Inc.", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.1 },
+  { ticker: "LRCX", companyName: "Lam Research Corporation", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.9 },
+  { ticker: "AVGO", companyName: "Broadcom Inc.", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.5 },
+  { ticker: "TSLA", companyName: "Tesla Inc.", sector: "Consumer", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.5 },
+  { ticker: "AMD", companyName: "Advanced Micro Devices", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.9 },
+  { ticker: "PWR", companyName: "Quanta Services Inc.", sector: "Industrials", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.2 },
   { ticker: "ADBE", companyName: "Adobe Inc.", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.1 },
   { ticker: "CRM", companyName: "Salesforce Inc.", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.4 },
-  { ticker: "AMD", companyName: "Advanced Micro Devices", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.9 },
   { ticker: "ISRG", companyName: "Intuitive Surgical Inc.", sector: "Healthcare", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.9 },
-  { ticker: "TSLA", companyName: "Tesla Inc.", sector: "Consumer", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.5 },
+  { ticker: "PCOR", companyName: "Procore Technologies", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.2 },
+  { ticker: "CRWD", companyName: "CrowdStrike Holdings Inc.", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.3 },
+  { ticker: "NOW", companyName: "ServiceNow Inc.", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.2 },
+  { ticker: "SNPS", companyName: "Synopsys Inc.", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.0 },
+  { ticker: "MELI", companyName: "MercadoLibre Inc.", sector: "Consumer", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 2.2 },
   { ticker: "FSLR", companyName: "First Solar Inc.", sector: "Clean Energy", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.0 },
-  { ticker: "LLY", companyName: "Eli Lilly and Company", sector: "Healthcare", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.8 },
   { ticker: "JNJ", companyName: "Johnson & Johnson", sector: "Healthcare", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.3 },
   { ticker: "TXN", companyName: "Texas Instruments", sector: "Technology", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.4 },
-  // 🇹🇭 หุ้นไทย (Thai SET Market)
-  { ticker: "BDMS.BK", companyName: "Bangkok Dusit Medical Services", sector: "Healthcare", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.7 },
-  { ticker: "BH.BK", companyName: "Bumrungrad Hospital PCL", sector: "Healthcare", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.9 },
-  { ticker: "ADVANC.BK", companyName: "Advanced Info Service PCL", sector: "Technology", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.8 },
-  { ticker: "HMPRO.BK", companyName: "Home Product Center PCL", sector: "Consumer", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.6 },
-  { ticker: "AOT.BK", companyName: "Airports of Thailand PCL", sector: "Industrials", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 2.8 },
+  { ticker: "LLY", companyName: "Eli Lilly and Company", sector: "Healthcare", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.8 },
+  { ticker: "NVO", companyName: "Novo Nordisk A/S", sector: "Healthcare", market: "US", currency: "$", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.9 },
+  // 🇹🇭 หุ้นไทย (Thai SET Market - 11 ตัว)
   { ticker: "DELTA.BK", companyName: "Delta Electronics (Thailand)", sector: "Technology", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.8 },
+  { ticker: "HANA.BK", companyName: "Hana Microelectronics PCL", sector: "Technology", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.4 },
+  { ticker: "KCE.BK", companyName: "KCE Electronics PCL", sector: "Technology", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.2 },
+  { ticker: "ADVANC.BK", companyName: "Advanced Info Service PCL", sector: "Technology", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.8 },
+  { ticker: "BH.BK", companyName: "Bumrungrad Hospital PCL", sector: "Healthcare", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.9 },
+  { ticker: "BDMS.BK", companyName: "Bangkok Dusit Medical Services", sector: "Healthcare", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.7 },
+  { ticker: "MEGA.BK", companyName: "Mega Lifesciences PCL", sector: "Healthcare", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.1 },
   { ticker: "PTTEP.BK", companyName: "PTT Exploration & Production", sector: "Energy", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 1.7 },
+  { ticker: "AOT.BK", companyName: "Airports of Thailand PCL", sector: "Industrials", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 2.8 },
+  { ticker: "HMPRO.BK", companyName: "Home Product Center PCL", sector: "Consumer", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 0.6 },
   { ticker: "GULF.BK", companyName: "Gulf Energy Development", sector: "Utilities", market: "TH", currency: "฿", currentPrice: 0, change: 0, totalAssets: 0, totalDebt: 0, debtRatio: 0, rsi: 50, supportLevel: 0, resistanceLevel: 0, purificationRate: 4.5 },
 ];
 
@@ -384,7 +397,8 @@ function getLiveMarketStatus() {
   if (day === 0 || day === 6) return { isOpen: false, label: "Markets Closed (Weekend)" };
 
   const isTHOpen = (time >= 3.0 && time <= 5.5) || (time >= 7.0 && time <= 9.5);
-  const isUSOpen = time >= 14.5 && time < 20.0;
+  // รองรับทั้งช่วงเวลาฤดูร้อน (EDT 13:30-20:00 UTC) และฤดูหนาว (EST 14:30-21:00 UTC)
+  const isUSOpen = time >= 13.5 && time < 21.0;
 
   if (isTHOpen) return { isOpen: true, label: "🇹🇭 SET Market Open" };
   if (isUSOpen) return { isOpen: true, label: "🇺🇸 US Market Open" };
@@ -681,27 +695,233 @@ function FavoriteButton({ isFav, onToggle, size = 15 }) {
   );
 }
 
+// 🔍 ช่องค้นหาและเลือกหุ้นแบบพิมพ์เสิร์ชได้ทันที (Searchable Stock Picker สำหรับทั้ง 36 หุ้น)
+function SearchableStockSelect({
+  stocks = [],
+  value,
+  onChange,
+  placeholder = "พิมพ์ค้นหาชื่อย่อ หรือชื่อบริษัท (เช่น HLAL, TSM, BDMS)...",
+  compact = false,
+}) {
+  const [searchText, setSearchText] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
+  const [mktTab, setMktTab] = useState("ALL"); // ALL | US | TH
+  const containerRef = useRef(null);
+
+  const selectedStock = useMemo(
+    () => stocks.find((s) => s.ticker === value) || stocks[0] || null,
+    [stocks, value]
+  );
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const filteredStocks = useMemo(() => {
+    const q = searchText.trim().toLowerCase();
+    return stocks.filter((s) => {
+      if (mktTab !== "ALL" && s.market !== mktTab) return false;
+      if (!q) return true;
+      const cleanTicker = s.ticker.replace(".BK", "").toLowerCase();
+      return (
+        s.ticker.toLowerCase().includes(q) ||
+        cleanTicker.includes(q) ||
+        (s.companyName || "").toLowerCase().includes(q) ||
+        (s.sector || "").toLowerCase().includes(q)
+      );
+    });
+  }, [stocks, searchText, mktTab]);
+
+  const handleSelect = (ticker) => {
+    onChange(ticker);
+    setSearchText("");
+    setIsOpen(false);
+  };
+
+  return (
+    <div ref={containerRef} className="relative">
+      {/* ช่องพิมพ์เสิร์ชหาหุ้นโดยตรง */}
+      <div
+        className={`flex items-center gap-2 bg-[#090D16] border rounded-xl px-3 transition-all ${
+          isOpen ? "border-emerald-500 ring-1 ring-emerald-500/30" : "border-white/15 hover:border-white/25"
+        } ${compact ? "py-1.5" : "py-2"}`}
+      >
+        <Search size={14} className="text-emerald-400 shrink-0" />
+        <input
+          type="text"
+          value={searchText}
+          onFocus={() => setIsOpen(true)}
+          onChange={(e) => {
+            setSearchText(e.target.value);
+            setIsOpen(true);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              if (filteredStocks.length > 0) {
+                handleSelect(filteredStocks[0].ticker);
+              }
+            } else if (e.key === "Escape") {
+              setIsOpen(false);
+            }
+          }}
+          placeholder={
+            selectedStock
+              ? `เลือกอยู่: ${selectedStock.ticker} — พิมพ์เพื่อค้นหาตัวอื่น...`
+              : placeholder
+          }
+          className={`w-full bg-transparent text-white font-semibold outline-none placeholder-slate-400 ${
+            compact ? "text-xs" : "text-sm"
+          }`}
+        />
+        {searchText ? (
+          <button
+            type="button"
+            onClick={() => {
+              setSearchText("");
+              setIsOpen(true);
+            }}
+            className="text-xs text-slate-400 hover:text-white px-1 shrink-0"
+            title="ล้างคำค้นหา"
+          >
+            ✕
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setIsOpen((v) => !v)}
+            className="text-[11px] text-slate-400 hover:text-emerald-300 px-1 shrink-0"
+            title="เปิดรายการหุ้นทั้งหมด"
+          >
+            {isOpen ? "▲" : "▼"}
+          </button>
+        )}
+      </div>
+
+      {/* แถบแสดงชื่อหุ้นที่กำลังเลือกอยู่ปัจจุบัน */}
+      {selectedStock && !compact && (
+        <div className="flex items-center justify-between text-[11px] text-slate-400 mt-1 px-1">
+          <span className="truncate">
+            กำลังเลือก:{" "}
+            <strong className="text-emerald-300">
+              {selectedStock.market === "TH" ? "🇹🇭" : "🇺🇸"} {selectedStock.ticker}
+            </strong>{" "}
+            — {selectedStock.companyName}
+          </span>
+          {selectedStock.isHeld && (
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold shrink-0 ml-2">
+              ถือ {selectedStock.heldShares} หุ้น
+            </span>
+          )}
+        </div>
+      )}
+
+      {/* รายการผลลัพธ์การค้นหาแบบเลื่อนเลือกได้ทันที */}
+      {isOpen && (
+        <div className="absolute left-0 right-0 mt-1.5 z-50 rounded-xl bg-[#0D121F] border border-emerald-500/40 shadow-2xl overflow-hidden">
+          <div className="flex items-center justify-between gap-1 px-2.5 py-1.5 border-b border-white/10 bg-[#090D16]">
+            <div className="flex items-center gap-1">
+              {[
+                { id: "ALL", label: `ทั้งหมด (${stocks.length})` },
+                { id: "US", label: "🇺🇸 US" },
+                { id: "TH", label: "🇹🇭 TH" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setMktTab(tab.id)}
+                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold transition-all ${
+                    mktTab === tab.id
+                      ? "bg-emerald-500/25 text-emerald-300 border border-emerald-500/40"
+                      : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            <span className="text-[10px] text-slate-500">พบ {filteredStocks.length} ตัว</span>
+          </div>
+
+          <div className="max-h-56 overflow-y-auto divide-y divide-white/5">
+            {filteredStocks.length === 0 ? (
+              <div className="px-3 py-5 text-center text-xs text-slate-500">
+                ไม่พบหุ้นที่ตรงกับ "{searchText}"
+              </div>
+            ) : (
+              filteredStocks.map((s) => {
+                const isSelected = s.ticker === value;
+                const sCurr = s.currency || "$";
+                return (
+                  <button
+                    key={s.ticker}
+                    type="button"
+                    onClick={() => handleSelect(s.ticker)}
+                    className={`w-full text-left px-3 py-2 flex items-center justify-between gap-2 transition-all ${
+                      isSelected
+                        ? "bg-emerald-500/20 text-white"
+                        : "hover:bg-white/[0.06] text-slate-200"
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="text-xs font-extrabold text-white">
+                          {s.market === "TH" ? "🇹🇭" : "🇺🇸"} {s.ticker}
+                        </span>
+                        {s.isHeld && (
+                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/25 text-indigo-200 font-bold">
+                            ถือ {s.heldShares} หุ้น
+                          </span>
+                        )}
+                        {isSelected && (
+                          <span className="text-[10px] text-emerald-400 font-bold">✓ เลือกอยู่</span>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-slate-400 truncate">{s.companyName}</p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p className="text-xs font-bold text-white">
+                        {s.currentPrice > 0 ? `${sCurr}${s.currentPrice.toFixed(2)}` : "-"}
+                      </p>
+                      <p className="text-[10px] text-slate-500">RSI {s.rsi}</p>
+                    </div>
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // 💼 หน้าต่างป๊อปอัปบันทึก/แก้ไข "หุ้นที่ฉันซื้อถืออยู่จริง (Position Editor Modal)"
 function HoldingEditorModal({ stock, allStocks = [], onClose, onSaveHolding, onRemoveHolding }) {
-  if (!stock) return null;
-  const [activeTicker, setActiveTicker] = useState(stock.ticker);
+  const [activeTicker, setActiveTicker] = useState(stock?.ticker || "");
   const currentStock = useMemo(
     () => allStocks.find((s) => s.ticker === activeTicker) || stock,
     [allStocks, activeTicker, stock]
   );
-  const curr = currentStock.currency || "$";
+  const curr = currentStock?.currency || "$";
 
   const [shares, setShares] = useState(() =>
-    currentStock.isHeld ? String(currentStock.heldShares) : String(currentStock.recommendedShares || 1)
+    currentStock?.isHeld ? String(currentStock.heldShares) : String(currentStock?.recommendedShares || 1)
   );
   const [avgCost, setAvgCost] = useState(() =>
-    currentStock.isHeld ? String(currentStock.avgCost) : String(currentStock.currentPrice || 0)
+    currentStock?.isHeld ? String(currentStock.avgCost) : String(currentStock?.currentPrice || 0)
   );
 
-  // อัปเดตค่าเริ่มต้นเฉพาะเมื่อผู้ใช้เปลี่ยนชื่อหุ้นใน Dropdown เท่านั้น
+  // อัปเดตค่าเริ่มต้นเฉพาะเมื่อผู้ใช้เปลี่ยนชื่อหุ้นเท่านั้น (ไม่รีเซ็ตเองเวลาข้อมูลหลังบ้านอัปเดต)
   const prevTickerRef = useRef(activeTicker);
   useEffect(() => {
-    if (prevTickerRef.current !== activeTicker) {
+    if (prevTickerRef.current !== activeTicker && currentStock) {
       prevTickerRef.current = activeTicker;
       setShares(
         currentStock.isHeld ? String(currentStock.heldShares) : String(currentStock.recommendedShares || 1)
@@ -711,6 +931,8 @@ function HoldingEditorModal({ stock, allStocks = [], onClose, onSaveHolding, onR
       );
     }
   }, [activeTicker, currentStock]);
+
+  if (!stock || !currentStock) return null;
 
   const numShares = Math.max(0, Number(shares) || 0);
   const numCost = Math.max(0, Number(avgCost) || 0);
@@ -761,19 +983,13 @@ function HoldingEditorModal({ stock, allStocks = [], onClose, onSaveHolding, onR
           {allStocks.length > 0 && (
             <div>
               <label className="text-xs text-slate-300 font-semibold block mb-1">
-                เลือกหุ้นที่ต้องการบันทึกเข้าพอร์ต
+                ค้นหาและเลือกหุ้นที่ต้องการบันทึกเข้าพอร์ต (ครบ {allStocks.length} ตัว)
               </label>
-              <select
+              <SearchableStockSelect
+                stocks={allStocks}
                 value={activeTicker}
-                onChange={(e) => setActiveTicker(e.target.value)}
-                className="w-full bg-[#090D16] border border-white/15 rounded-xl px-3.5 py-2 text-sm font-bold text-white outline-none focus:border-emerald-500 cursor-pointer"
-              >
-                {allStocks.map((s) => (
-                  <option key={s.ticker} value={s.ticker} className="bg-[#131824]">
-                    {s.ticker} - {s.companyName} {s.isHeld ? `[ถืออยู่ ${s.heldShares} หุ้น]` : ""}
-                  </option>
-                ))}
-              </select>
+                onChange={setActiveTicker}
+              />
             </div>
           )}
 
@@ -1557,21 +1773,18 @@ function PortfolioActionAdvisorBox({
             {allowCrossMarket ? "🌐 สลับข้ามตลาดได้ (TH ↔ US)" : "🔒 สลับเฉพาะตลาดเดียวกัน"}
           </button>
 
-          {/* หากยังไม่ได้บันทึกหุ้นเข้าพอร์ต สามารถเลือกหุ้นจำลองเพื่อดูแผนสลับตัวเล่นได้ */}
+          {/* หากยังไม่ได้บันทึกหุ้นเข้าพอร์ต สามารถค้นหาและเลือกหุ้นจำลองเพื่อดูแผนสลับตัวเล่นได้ */}
           {heldStocks.length === 0 && (
-            <div className="flex items-center gap-2 bg-[#090D16] border border-amber-500/40 rounded-xl px-3 py-1.5">
-              <span className="text-[11px] text-amber-300 font-semibold">🔍 จำลองเช็คหุ้นหากถือ:</span>
-              <select
-                value={simTicker}
-                onChange={(e) => setSimTicker(e.target.value)}
-                className="bg-transparent text-xs font-bold text-white outline-none cursor-pointer"
-              >
-                {stocks.map((s) => (
-                  <option key={s.ticker} value={s.ticker} className="bg-[#131824]">
-                    {s.ticker} ({s.companyName})
-                  </option>
-                ))}
-              </select>
+            <div className="flex items-center gap-2 bg-[#090D16] border border-amber-500/40 rounded-xl px-2.5 py-1 min-w-[260px]">
+              <span className="text-[11px] text-amber-300 font-semibold shrink-0">🔍 จำลองเช็ค:</span>
+              <div className="flex-1 min-w-[160px]">
+                <SearchableStockSelect
+                  stocks={stocks}
+                  value={simTicker}
+                  onChange={setSimTicker}
+                  compact={true}
+                />
+              </div>
             </div>
           )}
         </div>
@@ -1732,22 +1945,17 @@ function DividendPurificationBox({ stocks, defaultTicker = "TSM", purificationLo
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3.5">
         <div className="bg-[#090D16] border border-white/10 rounded-xl p-3">
-          <label className="text-[10px] text-slate-400 uppercase font-bold block mb-1">
-            1. เลือกหุ้นที่ได้รับปันผล
+          <label className="text-[10px] text-slate-400 uppercase font-bold block mb-1.5">
+            1. ค้นหา/เลือกหุ้นที่ได้รับปันผล
           </label>
-          <select
+          <SearchableStockSelect
+            stocks={stocks}
             value={selectedTicker}
-            onChange={(e) => setSelectedTicker(e.target.value)}
-            className="w-full bg-transparent text-white font-bold text-sm outline-none cursor-pointer"
-          >
-            {stocks.map((s) => (
-              <option key={s.ticker} value={s.ticker} className="bg-[#131824]">
-                {s.ticker} ({s.companyName}) {s.isHeld ? `[ถืออยู่ ${s.heldShares} หุ้น]` : ""}
-              </option>
-            ))}
-          </select>
+            onChange={setSelectedTicker}
+            compact={true}
+          />
           <p className="text-[10px] text-teal-400 mt-1.5">
-            หนี้สินฮาลาล: {selectedStock?.debtRatio.toFixed(1)}% ({selectedStock?.halal ? "ผ่านเกณฑ์" : "เกินเกณฑ์"})
+            {selectedStock?.ticker} · หนี้สินฮาลาล: {selectedStock?.debtRatio.toFixed(1)}% ({selectedStock?.halal ? "ผ่านเกณฑ์" : "เกินเกณฑ์"})
           </p>
         </div>
 
@@ -3156,7 +3364,7 @@ function StockDetailView({
               onClick={() => onOpenHoldingModal(stock)}
               className="px-3 py-1 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-xs font-bold transition-all"
             >
-              {stock.isHeld ? `💼 ถืออยู่ ${stock.heldShares} หุ้น (${stock.pnlPct >= 0 ? "+" : ""}{stock.pnlPct}%) · แก้ไข` : "💼 + บันทึกว่าซื้อถืออยู่จริง"}
+              {stock.isHeld ? `💼 ถืออยู่ ${stock.heldShares} หุ้น (${stock.pnlPct >= 0 ? "+" : ""}${stock.pnlPct}%) · แก้ไข` : "💼 + บันทึกว่าซื้อถืออยู่จริง"}
             </button>
           </div>
           <div className="flex items-baseline gap-3 mt-1.5 flex-wrap">
